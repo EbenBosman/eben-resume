@@ -13,16 +13,17 @@ npm run dev            # Turbopack, ready in ~3 s at http://localhost:3000
 npm run build; npm start   # prod check: standalone server (what Heroku's Procfile runs)
 ```
 
-No test suite exists. `npm run lint` (`eslint .`, includes prettier) — expect 3 pre-existing
-"unused eslint-disable" warnings in `Sidebar.tsx`; only new errors matter.
+No test suite exists. `npm run lint` (`eslint .`, includes prettier) should be clean (no warnings);
+also run `npm run prettier:check` and `npm audit`.
 
 ## Surfaces to drive
 
 One `resume.json` feeds three independent surfaces — a data change must be checked on all three:
 
 1. **Web UI** — `http://localhost:3000`. Sections: `#about`, `#ataru` (Ataru/CESIUM hero),
-   `#certificates`, `#experience`, `#skills`. Theme starts on system preference; the sidebar
-   button `button[title="Toggle Dark Mode"]` cycles it (may need two clicks from "system").
+   `#certificates`, `#experience`, `#skills`. Theme starts on system preference; the nav
+   button `button[aria-label="Toggle dark mode"]` switches it. Contact opens a modal (`$ contact`
+   button) — open/close it, never submit.
 2. **HTML preview** — `GET /resume-preview` (Handlebars template path, no Puppeteer).
 3. **PDF** — `GET /api/pdf-resume` → expect `200 application/pdf`, ~100–120 KB, takes a few
    seconds (launches Puppeteer's local Chrome).
@@ -36,4 +37,12 @@ Favicon is the `src/app/favicon.ico` file convention → check `GET /favicon.ico
   `Get-NetTCPConnection -LocalPort 3000 -State Listen` and `taskkill /PID <pid> /F`.
 - Local clone is often behind `origin/master` — `git fetch origin` before judging what exists.
 - `git fetch heroku` hangs; don't fetch that remote.
+- The same applies to a backgrounded `npm start`: the orphaned `node .next/standalone/server.js`
+  locks `.next/standalone`, so the next `npm run build` fails with `EBUSY ... rmdir`. Find it with
+  `Get-CimInstance Win32_Process -Filter "Name='node.exe'"` (match `standalone` in CommandLine)
+  and kill only that PID — other node processes belong to other projects / MCP servers.
 - Contact form (`POST /api/message`) sends real email via Resend — don't drive it live.
+- `npm start` (standalone) does not load `.env.local` (only `.env`, which has empty keys), so
+  `/api/message` answers `500 Server configuration error` locally. That is expected; Heroku has
+  config vars. To test validation, start `node .next/standalone/server.js` with `.env.local`
+  exported and send only invalid payloads (bad JSON/email, <50 chars) — they 400 before sending.
