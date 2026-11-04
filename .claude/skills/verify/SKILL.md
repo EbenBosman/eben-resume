@@ -9,6 +9,7 @@ description: Build, run, and drive ebenbosman.com (this repo) to verify a change
 
 ```sh
 npm install            # only if package.json changed (Puppeteer downloads Chrome, ~3 min)
+npm run pdf            # only if resume.json / template.hbs / fonts / PDF scripts changed (build fails otherwise)
 npm run dev            # Turbopack, ready in ~3 s at http://localhost:3000
 npm run build; npm start   # prod check: standalone server (what Heroku's Procfile runs)
 ```
@@ -25,8 +26,10 @@ One `resume.json` feeds three independent surfaces — a data change must be che
    button `button[aria-label="Toggle dark mode"]` switches it. Contact opens a modal (`$ contact`
    button) — open/close it, never submit.
 2. **HTML preview** — `GET /resume-preview` (Handlebars template path, no Puppeteer).
-3. **PDF** — `GET /api/pdf-resume` → expect `200 application/pdf`, ~100–120 KB, takes a few
-   seconds (launches Puppeteer's local Chrome).
+3. **PDF** — `GET /api/pdf-resume` → expect `200 application/pdf`, ~100 KB, instant: it serves
+   the committed `src/generated/resume.pdf` (byte-identical — `cmp` it). For a content change,
+   check the regenerated PDF itself: 2 pages, fonts Ubuntu/Electrolize embedded, text extracts
+   cleanly (pypdf in a scratch venv).
 
 Favicon is the `src/app/favicon.ico` file convention → check `GET /favicon.ico`.
 

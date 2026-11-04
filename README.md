@@ -19,7 +19,7 @@ npm start            # runs node .next/standalone/server.js
 ## Surfaces
 
 - `/` — the web resume
-- `/api/pdf-resume` — generates the PDF with Puppeteer from `src/templates/template.hbs`
+- `/api/pdf-resume` — serves the committed `src/generated/resume.pdf`, built from `src/templates/template.hbs` by `npm run pdf` (Puppeteer, local only); the build fails if it is stale
 - `/resume-preview` — on-screen US Letter preview of the same template
 - `/api/message` — contact form, sends email via Resend
 
@@ -35,7 +35,7 @@ Used only by the contact form:
 
 ## Deployment
 
-Deployed to Heroku automatically on push to `master` on GitHub. The `Procfile` runs the standalone server; the Node version comes from `engines` in `package.json` (26.x). Chrome for the PDF route is supplied by the chrome-for-testing buildpack via `PUPPETEER_EXECUTABLE_PATH`.
+Deployed to Heroku automatically on push to `master` on GitHub. The `Procfile` runs the standalone server; the Node version comes from `engines` in `package.json` (26.x). No Chrome runs on Heroku: the PDF is pre-built and committed, and the `heroku-cleanup` script drops `node_modules` and the build cache from the slug (the standalone server carries its own trimmed dependencies).
 
 ## License
 

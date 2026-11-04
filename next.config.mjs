@@ -40,12 +40,7 @@ const nextConfig = {
   // This reduces your slug size and memory usage significantly.
   output: 'standalone',
 
-  // 2. REQUIRED: Keeps Puppeteer out of the bundler so it isn't traced/bundled
-  // (Chrome is supplied by the chrome-for-testing buildpack on Heroku via
-  // PUPPETEER_EXECUTABLE_PATH; locally Puppeteer uses its bundled Chromium).
-  serverExternalPackages: ['puppeteer', 'puppeteer-core'],
-
-  // 3. Recommended for catching bugs early
+  // 2. Recommended for catching bugs early
   reactStrictMode: true,
 
   // Don't advertise the framework in an X-Powered-By header.

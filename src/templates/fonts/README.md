@@ -1,8 +1,8 @@
 # PDF resume fonts
 
 Embedded into the PDF template as base64 `@font-face` rules by `src/lib/resume-html.ts`, so the
-PDF renders identically everywhere (Heroku's Chrome has no Helvetica/Arial and would otherwise fall
-back to DejaVu) and the template stays self-contained (no network requests).
+PDF renders identically on any machine (Linux Chrome has no Helvetica/Arial and would otherwise
+fall back to DejaVu) and the template stays self-contained (no network requests).
 
 | File                                 | Family      | Source                          | License                   |
 | ------------------------------------ | ----------- | ------------------------------- | ------------------------- |
