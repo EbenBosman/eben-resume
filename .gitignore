@@ -39,3 +39,8 @@ next-env.d.ts
 # Custom
 public/assets/**
 result.pdf
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/

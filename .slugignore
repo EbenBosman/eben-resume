@@ -1,0 +1,3 @@
+# Visual tests and their screenshots are not needed on Heroku (kept out of the slug).
+/tests
+/playwright.config.ts
