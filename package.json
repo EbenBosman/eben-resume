@@ -45,10 +45,5 @@
     "prettier": "^3.8.3",
     "puppeteer": "^25.16.0",
     "typescript": "^6.0.3"
-  },
-  "overrides": {
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.4"
-    }
   }
 }
