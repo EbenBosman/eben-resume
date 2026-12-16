@@ -15,8 +15,9 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
   },
   expect: {
-    // Tiny anti-aliasing differences only; any real layout or color change is far bigger.
-    toHaveScreenshot: { maxDiffPixelRatio: 0.001, animations: 'disabled', caret: 'hide' },
+    // A fixed pixel budget, not a ratio: on a tall full-page shot even 0.1% is ~10,000 pixels,
+    // enough to hide a changed heading. 100 pixels allows anti-aliasing noise only.
+    toHaveScreenshot: { maxDiffPixels: 100, animations: 'disabled', caret: 'hide' },
   },
   // The production server (what Heroku runs), so CSP, headers and static rendering match the site.
   webServer: {

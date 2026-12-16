@@ -35,6 +35,11 @@
   --accent-fill: #004cff;
   --accent-fill-hover: #0033b8;
   --accent-soft: #e0e8ff;
+  /* Cesium 455 at fixed strength, the same in both themes: a faint card wash and a logo glow. */
+  --accent-wash: rgba(0, 76, 255, 0.04);
+  --accent-glow: rgba(0, 76, 255, 0.4);
+  /* Signal orange-red: the modal's close X on hover. */
+  --signal: #ff3d2e;
 
   /* Futurist accents (Cesium 455 tinted) */
   --grid-line: rgba(0, 76, 255, 0.07);
@@ -81,6 +86,8 @@
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-fill: var(--accent-fill);
+  --color-accent-wash: var(--accent-wash);
+  --color-signal: var(--signal);
 
   /* max-w-content: the page's content column. */
   --container-content: var(--content-max);
@@ -373,15 +380,6 @@
     vertical-align: -0.2em;
   }
 
-  /* Corner ticks (the HUD frame) around any positioned box. */
-  .hud-ticks > .tick {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    border-color: var(--accent);
-    pointer-events: none;
-  }
-
   /* Contact modal corner ticks: drawn in (scale from their corner) once the glitch-in is done. */
   .modal-tick {
     position: absolute;
@@ -461,14 +459,6 @@
   }
   .fx-grid-spot.is-idle {
     opacity: 0;
-  }
-
-  /* Hide a scroll container's scrollbar but keep it scrollable. */
-  .no-scrollbar {
-    scrollbar-width: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
   }
 }
 
@@ -698,7 +688,7 @@
     animation-delay: 80ms;
   }
 
-  /* The photo glitches in: a few jittery, colour-shifted slices that snap to the clean image. */
+  /* The photo glitches in: a few jittery, color-shifted slices that snap to the clean image. */
   .glitch-in {
     animation: glitch-in 0.75s steps(1, end) both;
     animation-delay: calc(var(--d, 0) * 90ms + 60ms);

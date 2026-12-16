@@ -118,7 +118,7 @@ export const DecodeParagraph: React.FC<{
     const words = Array.from(host.querySelectorAll<HTMLSpanElement>('.lw'));
     const finals = words.map((w) => w.textContent ?? '');
     const total = finals.reduce((n, f) => n + f.length, 0);
-    let cancelled = false;
+    let canceled = false;
     let started = false;
     let frame = 0;
     let timer = 0;
@@ -143,7 +143,7 @@ export const DecodeParagraph: React.FC<{
     // Lock widths only once the web font is in (fallback metrics would re-wrap later), reading
     // every width first and writing afterwards (one layout pass, not one per word).
     document.fonts.ready.then(() => {
-      if (cancelled) return;
+      if (canceled) return;
       if (alreadyShown()) {
         goLive();
         return;
@@ -173,7 +173,7 @@ export const DecodeParagraph: React.FC<{
     });
 
     return () => {
-      cancelled = true;
+      canceled = true;
       window.clearTimeout(timer);
       cancelAnimationFrame(frame);
       if (started) finish();

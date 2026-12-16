@@ -11,8 +11,6 @@ interface EducationProps {
 
 /** Certificates as Cesium "principles": a big Electrolize year over a hairline-ruled column. */
 const Education: React.FC<EducationProps> = ({ content }) => {
-  if (!content) return null;
-
   return (
     <Section
       id="certificates"
@@ -21,14 +19,14 @@ const Education: React.FC<EducationProps> = ({ content }) => {
       title="Certificates"
     >
       <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
-        {content.map((education, key) => (
+        {content.map((education, i) => (
           <div
-            key={key}
+            key={i}
             data-reveal
             className="border-l border-border-strong pl-5"
-            style={cssVars({ '--i': key })}
+            style={cssVars({ '--i': i })}
           >
-            <div className="t-num text-[34px] leading-none">{education.when || pad2(key + 1)}</div>
+            <div className="t-num text-[34px] leading-none">{education.when || pad2(i + 1)}</div>
             <h3 className="t-h3 mt-4">{education.what}</h3>
             <p className="mt-1.5 text-sm text-fg-muted">{education.where}</p>
             {education.credentialId && (

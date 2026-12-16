@@ -4,22 +4,21 @@ import resume from '../data/resume.json';
 import { SITE_URL, socialLinks } from '../lib/site';
 
 export const JsonLd: React.FC = () => {
-  const data = resume;
-
+  const { basics, skills } = resume;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: data.basics.name,
-    jobTitle: data.basics.position,
+    name: basics.name,
+    jobTitle: basics.position,
     url: SITE_URL,
-    email: data.basics.business_email,
-    telephone: data.basics.phone,
+    email: basics.business_email,
+    telephone: basics.phone,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: data.basics.location,
+      addressLocality: basics.location,
     },
-    sameAs: socialLinks(data.basics.social).map((link) => link.href),
-    knowsAbout: data.skills.flatMap((s) => s.Items),
+    sameAs: socialLinks(basics.social).map((link) => link.href),
+    knowsAbout: skills.flatMap((s) => s.Items),
   };
 
   return (

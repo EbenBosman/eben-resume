@@ -2,23 +2,24 @@ import fs from 'fs';
 import { NextResponse } from 'next/server';
 import path from 'path';
 
+import resume from '../../../data/resume.json';
+
 // Pre-built by `npm run pdf` (scripts/pdf.mjs) and committed; `prebuild` fails the build if it is
 // stale. Serving a file keeps Chrome out of the deployed app entirely.
 const pdfPath = path.join(process.cwd(), 'src', 'generated', 'resume.pdf');
 
 function pdfResponse(body: Uint8Array<ArrayBuffer>): NextResponse {
-  const formattedDate = new Date().toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
+  // ISO date (2026-12-16): unambiguous and sorts in a downloads folder. 'en-CA' formats dates as
+  // YYYY-MM-DD; the time zone is Eben's (Boston), not the server's UTC, so an evening download
+  // isn't dated tomorrow.
+  const date = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   return new NextResponse(body, {
     status: 200,
     headers: {
       'Content-Type': 'application/pdf',
       // Browsers/proxies must revalidate, so a new deploy's PDF is always what gets downloaded.
       'Cache-Control': 'no-cache',
-      'Content-Disposition': `attachment; filename="Resume of Eben Bosman (${formattedDate}).pdf"`,
+      'Content-Disposition': `attachment; filename="Resume of ${resume.basics.name} (${date}).pdf"`,
     },
   });
 }

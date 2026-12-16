@@ -9,6 +9,16 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
+## Tests
+
+```sh
+npx playwright install chromium   # once
+npm run test:visual               # builds, then screenshot + behavior tests (Playwright)
+npm run test:visual:update        # retake screenshots after an intended visual change
+```
+
+Screenshot baselines live in `tests/visual.spec.ts-snapshots/`.
+
 ## Production build
 
 ```sh

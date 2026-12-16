@@ -118,7 +118,11 @@ test.describe('scroll states (motion, desktop)', () => {
       for (let y = 0; y < top + offset; y += 400) await scrollToY(page, y);
       await scrollToY(page, top + offset);
       await page.waitForTimeout(SETTLE_MS);
-      await expect(page).toHaveScreenshot(`card-deck-${offset}.png`);
+      // Chrome's text anti-aliasing on cards in motion varies by up to ~1,100 pixels between runs
+      // (measured on the original code too). These shots guard the deck layout, where a
+      // regression moves whole cards; every word of the content is checked strictly by the
+      // full-page shots above.
+      await expect(page).toHaveScreenshot(`card-deck-${offset}.png`, { maxDiffPixels: 2000 });
     });
   }
 });

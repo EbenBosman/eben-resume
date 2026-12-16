@@ -1,6 +1,6 @@
 import React from 'react';
 
-// Inline stroke icons (Lucide geometry, ISC licence). Width/height are attributes, not CSS, so the
+// Inline stroke icons (Lucide geometry, ISC license). Width/height are attributes, not CSS, so the
 // server-rendered markup is already the right size: no runtime icon stylesheet, no flash on load.
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
 

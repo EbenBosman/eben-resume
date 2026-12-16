@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 
 import { CornerTicks } from './hud/CornerTicks';
 
@@ -29,6 +29,7 @@ const Modal: React.FC<ModalProps> = ({
   footer,
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
   // Latest onClose without re-running the open/close effect when the parent re-renders.
   const onCloseRef = useRef(onClose);
   useEffect(() => {
@@ -93,7 +94,7 @@ const Modal: React.FC<ModalProps> = ({
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="modal-title"
+        aria-labelledby={titleId}
       >
         {/* HUD corner ticks, drawn in after the glitch */}
         <CornerTicks className="modal-tick" inset={-6} thick />
@@ -108,14 +109,14 @@ const Modal: React.FC<ModalProps> = ({
           <div className="flex items-center justify-between border-b px-5 py-4">
             <div>
               {eyebrow && <div className="t-eyebrow">{eyebrow}</div>}
-              <h2 className={hideTitle ? 'sr-only' : 't-h3 mt-1'} id="modal-title">
+              <h2 className={hideTitle ? 'sr-only' : 't-h3 mt-1'} id={titleId}>
                 {title}
               </h2>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="group grid h-9 w-9 place-items-center text-fg-muted transition-colors duration-200 hover:text-[#ff3d2e] focus-visible:text-[#ff3d2e]"
+              className="group grid h-9 w-9 place-items-center text-fg-muted transition-colors duration-200 hover:text-signal focus-visible:text-signal"
             >
               <span className="sr-only">Close</span>
               {/* On hover / keyboard focus: spins a half-turn and turns signal orange-red. */}

@@ -29,8 +29,6 @@ const Company: React.FC<{ website?: string | null; company: string }> = ({ websi
 
 /** Jobs as numbered HUD rows (01, 02, …) on hairline rules, like Cesium's manifesto rows. */
 const Experience: React.FC<ExperienceProps> = ({ content }) => {
-  if (!content) return null;
-
   return (
     <Section
       id="experience"
@@ -42,14 +40,14 @@ const Experience: React.FC<ExperienceProps> = ({ content }) => {
       {/* Cards: on large screens CardDeck stacks them as you scroll; on phones they reveal one
             by one as they scroll in (data-reveal). */}
       <CardDeck className="space-y-6">
-        {content.map((job, key) => (
+        {content.map((job, i) => (
           <li
-            key={key}
+            key={i}
             data-reveal
             className="grid gap-x-6 gap-y-3 border bg-card p-6 shadow-[0_-16px_40px_-28px_rgba(0,0,0,0.45)] sm:p-8 md:grid-cols-[72px_minmax(0,1fr)]"
           >
             <div className="t-num text-[34px] leading-none" aria-hidden="true">
-              {pad2(key + 1)}
+              {pad2(i + 1)}
             </div>
             <div>
               {/* Phones: the company always sits on its own line under the title (same rhythm for

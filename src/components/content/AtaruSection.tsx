@@ -15,7 +15,6 @@ interface AtaruSectionProps {
 
 /** The flagship project, framed like Cesium's accent card (`pub-card-center`). */
 const AtaruSection: React.FC<AtaruSectionProps> = ({ content }) => {
-  if (!content) return null;
   const host = content.url.replace(/^https?:\/\//, '');
   const subtitle = content.subtitle.charAt(0) + content.subtitle.slice(1).toLowerCase();
 
@@ -27,10 +26,7 @@ const AtaruSection: React.FC<AtaruSectionProps> = ({ content }) => {
       title={`${content.name} ${subtitle}`}
       glow
     >
-      <div
-        className="grid gap-10 border border-accent p-4 sm:p-8 md:grid-cols-[220px_minmax(0,1fr)]"
-        style={{ background: 'rgba(0, 76, 255, 0.04)' }}
-      >
+      <div className="grid gap-10 border border-accent bg-accent-wash p-4 sm:p-8 md:grid-cols-[220px_minmax(0,1fr)]">
         {/* Brand block */}
         <div className="flex flex-col items-center text-center">
           {/* The product's own mark (ataru-cesium BL-0222: the product identifies itself; the
@@ -39,8 +35,7 @@ const AtaruSection: React.FC<AtaruSectionProps> = ({ content }) => {
               the radius so the glow follows the shape. */}
           <ExternalLink
             href={content.url}
-            className="block overflow-hidden rounded-[36px] transition-transform duration-200 hover:-translate-y-0.5"
-            style={{ boxShadow: '0 12px 24px -6px rgba(0, 76, 255, 0.4)' }}
+            className="block overflow-hidden rounded-[36px] shadow-[0_12px_24px_-6px_var(--accent-glow)] transition-transform duration-200 hover:-translate-y-0.5"
           >
             <Image
               src={cesiumTile}
@@ -74,8 +69,8 @@ const AtaruSection: React.FC<AtaruSectionProps> = ({ content }) => {
             ))}
           </ul>
           <div className="mt-4 space-y-3">
-            {content.summary.map((paragraph, key) => (
-              <p key={key} className="t-body">
+            {content.summary.map((paragraph, i) => (
+              <p key={i} className="t-body">
                 {paragraph}
               </p>
             ))}
@@ -85,15 +80,15 @@ const AtaruSection: React.FC<AtaruSectionProps> = ({ content }) => {
             <Decode text={`// MODULES.${pad2(content.features.length)}`} />
           </h3>
           <ul className="mt-3 grid gap-x-6 gap-y-2 xl:grid-cols-2">
-            {content.features.map((feature, key) => (
+            {content.features.map((feature, i) => (
               <li
-                key={key}
+                key={i}
                 data-reveal
-                style={cssVars({ '--i': key })}
+                style={cssVars({ '--i': i })}
                 className="flex items-baseline gap-2 text-[13px] text-fg sm:gap-3 sm:text-[15px] lg:text-base"
               >
                 <span className="t-num w-[1.6em] shrink-0 text-xs sm:text-sm" aria-hidden="true">
-                  {pad2(key + 1)}
+                  {pad2(i + 1)}
                 </span>
                 <span>{feature}</span>
               </li>

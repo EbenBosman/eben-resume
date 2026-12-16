@@ -12,7 +12,7 @@ export default function NotFound() {
       <section className="relative z-1 w-full max-w-2xl">
         <div className="t-eyebrow">{'// SIGNAL.LOST · ERR 404'}</div>
         <h1 className="t-h1 mt-4">
-          Page not found
+          Page Not Found
           <span className="cursor-blink" aria-hidden="true">
             _
           </span>

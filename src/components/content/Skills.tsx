@@ -21,21 +21,19 @@ interface SkillsProps {
 
 /** Skill groups as hairline-ruled columns with square mono chips. */
 const Skills: React.FC<SkillsProps> = ({ content }) => {
-  if (!content) return null;
-
   return (
     <Section
       id="skills"
       titleId="skills-title"
       eyebrow={`STACK.${pad2(content.length)}`}
-      title="Skills & favourite tools"
+      title="Skills & Favorite Tools"
       glow
       // z-10 + opaque background: slides over the released experience deck (CardDeck).
       className="z-10 bg-page"
     >
       <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {content.map((group, key) => (
-          <div key={key} className="border-l border-border-strong pl-5">
+        {content.map((group) => (
+          <div key={group.Title} className="border-l border-border-strong pl-5">
             <h3 className="t-eyebrow">
               <Decode text={group.Title} />
             </h3>

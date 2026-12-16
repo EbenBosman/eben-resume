@@ -3,6 +3,7 @@ import React from 'react';
 import { RESUME_PDF_PATH, socialLinks } from '../lib/site';
 import { Basics } from '../types/resume';
 import { ContactLink } from './contact/ContactButton';
+import { CurrentYear } from './CurrentYear';
 import { ExternalLink } from './ExternalLink';
 
 /**
@@ -30,7 +31,8 @@ const Footer: React.FC<{ basics: Basics }> = ({ basics }) => (
           </li>
         </ul>
         <div className="t-chip">
-          &copy; {new Date().getFullYear()} &middot; {'// BUILT WITH NEXT.JS'}
+          &copy; <CurrentYear fallback={new Date().getFullYear()} /> &middot;{' '}
+          {'// BUILT WITH NEXT.JS'}
         </div>
       </div>
     </div>

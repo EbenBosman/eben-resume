@@ -9,7 +9,7 @@ import { prefersReducedMotion } from '../../lib/motion';
  * An image that glitches as the hero scrolls out, harder and more often the further it goes
  * (progress p = scrollY / hero height). Glitches fire only while scrolling DOWN; scrolling back up
  * clears the image at once, so the return is calm. Each glitch is a brief offset slice with a
- * colour shift, cleared after ~70–120ms. Off for reduced motion and when the image is hidden.
+ * color shift, cleared after ~70–120ms. Off for reduced motion and when the image is hidden.
  */
 export const ScrollGlitchImage: React.FC<ImageProps & { heroId: string }> = ({
   heroId,
