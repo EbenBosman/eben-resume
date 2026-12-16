@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { RESUME_PDF_PATH, socialLinks } from '../lib/site';
+import { RESUME_PDF_PATH, socialLinks } from '../lib/links';
 import { Basics } from '../types/resume';
 import { ContactLink } from './contact/ContactButton';
 import { CurrentYear } from './CurrentYear';

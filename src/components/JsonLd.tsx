@@ -1,7 +1,8 @@
 import React from 'react';
 
 import resume from '../data/resume.json';
-import { SITE_URL, socialLinks } from '../lib/site';
+import { socialLinks } from '../lib/links';
+import { SITE_URL } from '../lib/site';
 
 export const JsonLd: React.FC = () => {
   const { basics, skills } = resume;

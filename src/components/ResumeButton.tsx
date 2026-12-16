@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { RESUME_PDF_PATH } from '../lib/site';
+import { RESUME_PDF_PATH } from '../lib/links';
 import { HudButton } from './hud/HudButton';
 
 interface ResumeButtonProps {

@@ -36,3 +36,14 @@ test('pages load without console errors (hydration, React, CSP)', async ({ page 
   }
   expect(errors).toEqual([]);
 });
+
+test('resume.json is not shipped in the browser JavaScript', () => {
+  // Server components render the resume; a client component importing resume.json (directly or
+  // through src/lib/site.ts) would add the whole file to every page load.
+  const dir = '.next/static/chunks';
+  const leaking = fs
+    .readdirSync(dir, { recursive: true, encoding: 'utf8' })
+    .filter((f) => f.endsWith('.js'))
+    .filter((f) => fs.readFileSync(`${dir}/${f}`, 'utf8').includes('business_email'));
+  expect(leaking).toEqual([]);
+});

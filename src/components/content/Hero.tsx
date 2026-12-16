@@ -2,7 +2,7 @@ import React from 'react';
 
 import profilePicture from '../../images/eben-profile.webp';
 import { cssVars } from '../../lib/css';
-import { socialLinks } from '../../lib/site';
+import { socialLinks } from '../../lib/links';
 import { Basics } from '../../types/resume';
 import { ContactButton } from '../contact/ContactButton';
 import { ExternalLink } from '../ExternalLink';
