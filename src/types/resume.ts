@@ -9,7 +9,6 @@ export interface Basics {
   position: string;
   firstWorkYear: number;
   label: string;
-  persona_email: string;
   business_email: string;
   phone: string;
   website: string;
@@ -42,11 +41,6 @@ export interface SkillItem {
   Items: string[];
 }
 
-export interface ReferenceItem {
-  name: string;
-  reference: string;
-}
-
 export interface Ataru {
   name: string;
   subtitle: string;
@@ -63,5 +57,4 @@ export interface ResumeData {
   work: WorkItem[];
   education: EducationItem[];
   skills: SkillItem[];
-  references: ReferenceItem[];
 }

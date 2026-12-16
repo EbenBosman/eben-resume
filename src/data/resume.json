@@ -4,7 +4,6 @@
     "position": "Senior Full-Stack Engineer",
     "firstWorkYear": 2007,
     "label": "Developer. Enthusiast. Perfectionist.",
-    "persona_email": "eben.bosman@gmail.com",
     "business_email": "eben@ataru.it",
     "phone": "+1.207.213.8525",
     "website": "www.ebenbosman.com",
@@ -209,24 +208,6 @@
         "System Design",
         "Mentoring"
       ]
-    }
-  ],
-  "references": [
-    {
-      "name": "Wilken Luës",
-      "reference": "+64.22.655.6809"
-    },
-    {
-      "name": "Nico Swanepoel",
-      "reference": "+64.22.461.1845"
-    },
-    {
-      "name": "Andy Hadfield",
-      "reference": "+27.83.763.4000"
-    },
-    {
-      "name": "Joshua Lewis",
-      "reference": "+61.450.192.981"
     }
   ]
 }

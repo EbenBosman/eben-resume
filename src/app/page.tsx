@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  const data = resume as ResumeData;
+  const data: ResumeData = resume;
   const [lead, ...profile] = data.about;
 
   return (

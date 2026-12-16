@@ -1,11 +1,7 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// Mirrors the client-side rules in Sidebar.tsx; the server is the one that has to enforce them.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MAX_EMAIL_LENGTH = 254;
-const MIN_MESSAGE_LENGTH = 50;
-const MAX_MESSAGE_LENGTH = 5000;
+import { emailError, messageError } from '../../../lib/contact-rules';
 
 // Simple per-IP limit. In-memory is enough for a single web dyno; it resets on restart.
 const RATE_LIMIT = 5;
@@ -61,17 +57,12 @@ export async function POST(request: Request) {
     return new NextResponse('Email sent', { status: 200 });
   }
 
+  // The same rules the form applies (src/lib/contact-rules.ts); the server is the one that has
+  // to enforce them.
   const email = typeof rawEmail === 'string' ? rawEmail.trim() : '';
   const message = typeof rawMessage === 'string' ? rawMessage.trim() : '';
-  if (email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
-    return badRequest('Please provide a valid email address.');
-  }
-  if (message.length < MIN_MESSAGE_LENGTH) {
-    return badRequest(`Please write a message of at least ${MIN_MESSAGE_LENGTH} characters.`);
-  }
-  if (message.length > MAX_MESSAGE_LENGTH) {
-    return badRequest(`Please keep the message under ${MAX_MESSAGE_LENGTH} characters.`);
-  }
+  const problem = emailError(email) ?? messageError(message);
+  if (problem) return badRequest(problem);
 
   if (isRateLimited(clientIp(request))) {
     return new NextResponse('Too many messages. Please try again later.', { status: 429 });
