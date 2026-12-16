@@ -3,6 +3,8 @@
 import Image, { ImageProps } from 'next/image';
 import React, { useEffect, useRef } from 'react';
 
+import { prefersReducedMotion } from '../../lib/motion';
+
 /**
  * An image that glitches as the hero scrolls out, harder and more often the further it goes
  * (progress p = scrollY / hero height). Glitches fire only while scrolling DOWN; scrolling back up
@@ -19,7 +21,7 @@ export const ScrollGlitchImage: React.FC<ImageProps & { heroId: string }> = ({
   useEffect(() => {
     const img = ref.current;
     const hero = document.getElementById(heroId);
-    if (!img || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!img || !hero || prefersReducedMotion()) return;
 
     let lastY = window.scrollY;
     let clearTimer = 0;

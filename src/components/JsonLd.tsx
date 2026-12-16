@@ -1,7 +1,7 @@
 import React from 'react';
 
 import resume from '../data/resume.json';
-import { SITE_URL } from '../lib/site';
+import { SITE_URL, socialLinks } from '../lib/site';
 
 export const JsonLd: React.FC = () => {
   const data = resume;
@@ -18,11 +18,7 @@ export const JsonLd: React.FC = () => {
       '@type': 'PostalAddress',
       addressLocality: data.basics.location,
     },
-    sameAs: [
-      data.basics.social.github,
-      data.basics.social.linkedIn,
-      data.basics.social.stackOverflow,
-    ],
+    sameAs: socialLinks(data.basics.social).map((link) => link.href),
     knowsAbout: data.skills.flatMap((s) => s.Items),
   };
 

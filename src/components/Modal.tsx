@@ -2,15 +2,10 @@
 
 import React, { useEffect, useRef } from 'react';
 
+import { CornerTicks } from './hud/CornerTicks';
+
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-const MODAL_TICKS = [
-  '-top-1.5 -left-1.5 border-t-2 border-l-2 origin-top-left',
-  '-top-1.5 -right-1.5 border-t-2 border-r-2 origin-top-right',
-  '-bottom-1.5 -left-1.5 border-b-2 border-l-2 origin-bottom-left',
-  '-bottom-1.5 -right-1.5 border-b-2 border-r-2 origin-bottom-right',
-];
 
 interface ModalProps {
   isOpen: boolean;
@@ -93,8 +88,7 @@ const Modal: React.FC<ModalProps> = ({
       className={`fixed inset-0 z-[60] flex items-center justify-center overflow-auto bg-black/60 p-4 backdrop-blur-sm duration-200 ease-out motion-reduce:transition-none ${isOpen ? 'visible opacity-100 transition-opacity' : 'invisible opacity-0 transition-[opacity,visibility]'}`}
     >
       <div
-        className={`modal-dialog relative w-full max-w-lg border bg-card shadow-2xl transition-transform duration-200 ease-out focus:outline-none motion-reduce:transition-none ${isOpen ? 'is-open scale-100' : 'scale-[0.96]'}`}
-        style={{ borderColor: 'var(--accent)' }}
+        className={`modal-dialog relative w-full max-w-lg border border-accent bg-card shadow-2xl transition-transform duration-200 ease-out focus:outline-none motion-reduce:transition-none ${isOpen ? 'is-open scale-100' : 'scale-[0.96]'}`}
         ref={modalRef}
         tabIndex={-1}
         role="dialog"
@@ -102,9 +96,7 @@ const Modal: React.FC<ModalProps> = ({
         aria-labelledby="modal-title"
       >
         {/* HUD corner ticks, drawn in after the glitch */}
-        {MODAL_TICKS.map((pos) => (
-          <span key={pos} aria-hidden="true" className={`modal-tick ${pos}`} />
-        ))}
+        <CornerTicks className="modal-tick" inset={-6} thick />
         {/* Faint grid behind the content */}
         <div
           aria-hidden="true"

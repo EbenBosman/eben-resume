@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 
-import { renderResumeHtml } from '../../lib/resume-html';
+import resume from '../../data/resume.json';
+import { PDF_MARGIN, renderResumeHtml } from '../../lib/resume-html';
 
 export const metadata: Metadata = {
-  title: 'Eben Bosman | Resume',
+  title: `${resume.basics.name} | Resume`,
   robots: {
     index: false,
     follow: false,
@@ -44,8 +45,8 @@ export default async function ResumeLetterPage() {
 					.resume-scope .page-container {
 						width: 215.9mm !important; /* 8.5in */
 						min-height: 279.4mm !important; /* 11in */
-						/* Mirror the PDF's @page margins so the on-screen sheet matches print */
-						padding: 0.5in 0.55in !important;
+						/* The PDF's page margins, so the on-screen sheet matches print */
+						padding: ${PDF_MARGIN.vertical} ${PDF_MARGIN.horizontal} !important;
 					}
 				}
 			`,

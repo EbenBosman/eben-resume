@@ -3,9 +3,11 @@
 import { useTheme } from 'next-themes';
 import React, { useEffect, useState } from 'react';
 
+import { cssVars, cx } from '../lib/css';
+import { prefersReducedMotion } from '../lib/motion';
 import { ContactButton } from './contact/ContactButton';
-import { HudButton } from './hud/HudButton';
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from './hud/Icons';
+import { ResumeButton } from './ResumeButton';
 
 // "About" targets #main (the page top): on large screens the hero is sticky, so scrolling to
 // #about itself barely moves. The scroll spy still tracks the #about section.
@@ -71,7 +73,7 @@ export const TopNav: React.FC<{ name: string }> = ({ name }) => {
     const doc = document as Document & {
       startViewTransition?: (update: () => void) => { ready: Promise<void> };
     };
-    if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!doc.startViewTransition || prefersReducedMotion()) {
       apply();
       return;
     }
@@ -106,19 +108,9 @@ export const TopNav: React.FC<{ name: string }> = ({ name }) => {
   );
 
   return (
-    <header
-      className="fixed inset-x-0 top-0 z-50"
-      style={{
-        height: 'var(--nav-h)',
-        background: 'var(--bg-overlay)',
-        backdropFilter: 'blur(14px)',
-        WebkitBackdropFilter: 'blur(14px)',
-        borderBottom: '1px solid var(--border-hairline)',
-      }}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 h-(--nav-h) border-b border-(--border-hairline) bg-(--bg-overlay) backdrop-blur-[14px]">
       <nav
-        className="mx-auto flex h-full items-center gap-4 px-4 sm:px-6"
-        style={{ maxWidth: 'var(--content-max)' }}
+        className="mx-auto flex h-full max-w-content items-center gap-4 px-4 sm:px-6"
         aria-label="Primary"
       >
         {/* Console-line wordmark: a static Cesium-blue prompt, the name typed in on page load
@@ -144,7 +136,7 @@ export const TopNav: React.FC<{ name: string }> = ({ name }) => {
             </span>
             <span className="absolute inset-0">
               {Array.from(name).map((ch, i) => (
-                <span key={i} className="type-char" style={{ '--c': i } as React.CSSProperties}>
+                <span key={i} className="type-char" style={cssVars({ '--c': i })}>
                   {ch}
                 </span>
               ))}
@@ -173,10 +165,7 @@ export const TopNav: React.FC<{ name: string }> = ({ name }) => {
               smaller screens). */}
           <div className="hidden items-center gap-3 lg:flex">
             <ContactButton size="sm" />
-            <HudButton href="/api/pdf-resume" size="sm" target="_blank" rel="noopener noreferrer">
-              <span>$ resume.pdf</span>
-              <span aria-hidden="true">&darr;</span>
-            </HudButton>
+            <ResumeButton label="$ resume.pdf" size="sm" />
           </div>
           <button
             type="button"
@@ -194,8 +183,7 @@ export const TopNav: React.FC<{ name: string }> = ({ name }) => {
       {/* Reading progress: fills left to right with page scroll (CSS scroll-driven). */}
       <div
         aria-hidden="true"
-        className="scroll-progress absolute inset-x-0 -bottom-px h-0.5"
-        style={{ background: 'var(--accent)' }}
+        className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 bg-accent"
       />
 
       {/* Mobile drawer: out of the tab order and accessibility tree while collapsed. */}
@@ -212,23 +200,17 @@ export const TopNav: React.FC<{ name: string }> = ({ name }) => {
               key={l.id}
               href={hrefFor(l.id)}
               onClick={close}
-              className="block px-2 py-3 text-base font-medium"
-              style={{ color: active === l.id ? 'var(--accent-text)' : 'var(--fg-muted)' }}
+              className={cx(
+                'block px-2 py-3 text-base font-medium',
+                active === l.id ? 'text-accent-text' : 'text-fg-muted',
+              )}
             >
               {l.label}
             </a>
           ))}
-          <div className="my-3 h-px" style={{ background: 'var(--border)' }} />
+          <div className="my-3 h-px bg-border" />
           <div className="flex flex-col gap-2">
-            <HudButton
-              href="/api/pdf-resume"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full"
-            >
-              <span>$ download resume</span>
-              <span aria-hidden="true">&darr;</span>
-            </HudButton>
+            <ResumeButton className="w-full" />
             <ContactButton className="w-full" onOpen={close} />
           </div>
         </div>

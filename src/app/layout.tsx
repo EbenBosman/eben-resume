@@ -2,14 +2,21 @@ import './globals.css';
 
 import type { Metadata } from 'next';
 
+import resume from '../data/resume.json';
 import { fontVariables } from '../lib/fonts';
 import { MOTION_BOOT_SCRIPT } from '../lib/motion';
 import { SITE_URL } from '../lib/site';
 import { Providers } from './providers';
 
+const { name, position } = resume.basics;
+const TITLE = `${name} | ${position}`;
+// The shorter description used when the link is shared (Open Graph, X/Twitter cards).
+const SHARE_DESCRIPTION =
+  'Nearly two decades of experience building modern web applications with React, Next.js, TypeScript, C#, and .NET.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Eben Bosman | Senior Full-Stack Engineer',
+  title: TITLE,
   description:
     'Eben Bosman is a driven Senior Full-Stack Engineer with nearly two decades of hands-on experience architecting and building modern web applications using React, Next.js, TypeScript, C#, and .NET.',
   keywords: [
@@ -38,22 +45,20 @@ export const metadata: Metadata = {
     'Freelance Software Engineer',
     'Resume',
   ],
-  authors: [{ name: 'Eben Bosman', url: SITE_URL }],
-  creator: 'Eben Bosman',
+  authors: [{ name, url: SITE_URL }],
+  creator: name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    siteName: 'Eben Bosman Resume',
-    title: 'Eben Bosman | Senior Full-Stack Engineer',
-    description:
-      'Nearly two decades of experience building modern web applications with React, Next.js, TypeScript, C#, and .NET.',
+    siteName: `${name} Resume`,
+    title: TITLE,
+    description: SHARE_DESCRIPTION,
   },
   twitter: {
     card: 'summary',
-    title: 'Eben Bosman | Senior Full-Stack Engineer',
-    description:
-      'Nearly two decades of experience building modern web applications with React, Next.js, TypeScript, C#, and .NET.',
+    title: TITLE,
+    description: SHARE_DESCRIPTION,
   },
 };
 

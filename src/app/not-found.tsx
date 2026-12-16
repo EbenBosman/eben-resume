@@ -9,7 +9,7 @@ export default function NotFound() {
       className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-16"
     >
       <BackgroundFx level="hud" />
-      <section className="relative w-full max-w-2xl" style={{ zIndex: 1 }}>
+      <section className="relative z-1 w-full max-w-2xl">
         <div className="t-eyebrow">{'// SIGNAL.LOST · ERR 404'}</div>
         <h1 className="t-h1 mt-4">
           Page not found
@@ -17,10 +17,7 @@ export default function NotFound() {
             _
           </span>
         </h1>
-        <div
-          className="t-mono mt-8 space-y-2 border-l-2 pl-5 text-lg text-fg-muted"
-          style={{ borderColor: 'var(--accent)' }}
-        >
+        <div className="t-mono mt-8 space-y-2 border-l-2 border-accent pl-5 text-lg text-fg-muted">
           <p>&gt; The page you are looking for might have been removed or renamed.</p>
           <p>&gt; Good luck.</p>
         </div>

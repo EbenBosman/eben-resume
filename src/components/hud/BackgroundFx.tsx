@@ -2,6 +2,9 @@
 
 import React, { useEffect, useRef } from 'react';
 
+import { prefersReducedMotion } from '../../lib/motion';
+import { CornerTicks } from './CornerTicks';
+
 interface BackgroundFxProps {
   /**
    * subtle = radial glow only.
@@ -9,13 +12,6 @@ interface BackgroundFxProps {
    */
   level?: 'subtle' | 'hud';
 }
-
-const CORNERS = [
-  { x: 0, y: 0 },
-  { x: 1, y: 0 },
-  { x: 0, y: 1 },
-  { x: 1, y: 1 },
-];
 
 /**
  * Port of ataru-cesium's public BackgroundFx: decorative only (aria-hidden, no pointer events).
@@ -28,7 +24,7 @@ export const BackgroundFx: React.FC<BackgroundFxProps> = ({ level = 'subtle' }) 
   useEffect(() => {
     const el = root.current;
     if (level !== 'hud' || !el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
 
     const spot = () => el.querySelector<HTMLElement>('.fx-grid-spot');
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -73,21 +69,7 @@ export const BackgroundFx: React.FC<BackgroundFxProps> = ({ level = 'subtle' }) 
             }}
           />
           <div className="fx-grid-spot is-idle absolute inset-0" />
-          {CORNERS.map((c) => (
-            <div
-              key={`${c.x}${c.y}`}
-              className="absolute"
-              style={{
-                width: 28,
-                height: 28,
-                opacity: 0.5,
-                [c.y ? 'bottom' : 'top']: 16,
-                [c.x ? 'right' : 'left']: 16,
-                [c.y ? 'borderBottom' : 'borderTop']: '1px solid var(--accent)',
-                [c.x ? 'borderRight' : 'borderLeft']: '1px solid var(--accent)',
-              }}
-            />
-          ))}
+          <CornerTicks className="h-7 w-7 border-accent opacity-50" inset={16} />
           <div className="fx-scanlines absolute inset-0" style={{ opacity: 0.35 }} />
         </>
       )}

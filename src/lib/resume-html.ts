@@ -14,6 +14,12 @@ const FONT_FACES = [
   { family: 'Electrolize', weight: 400, file: 'electrolize-latin-400-normal.woff2' },
 ];
 
+/**
+ * Printer-safe page margins (US Letter), the one definition used by the template's @page rule,
+ * the PDF script (scripts/pdf.mjs) and the on-screen sheet in /resume-preview.
+ */
+export const PDF_MARGIN = { vertical: '0.5in', horizontal: '0.55in' };
+
 // Plain-string replace (not a RegExp), so arguments like '.com' match literally.
 handlebars.registerHelper('replace', (str: string, toReplace: string, replaceWith: string) =>
   str ? str.split(toReplace).join(replaceWith) : '',
@@ -38,8 +44,10 @@ async function render(): Promise<string> {
     fontFaceCss(),
   ]);
   const html = handlebars.compile(templateSource)(JSON.parse(resumeData));
-  // Prepend the embedded fonts to the template's single <style> (kept out of the .hbs itself).
-  return html.replace('<style>', `<style>\n${fontFaces}\n`);
+  const pageRule = `@page { size: letter; margin: ${PDF_MARGIN.vertical} ${PDF_MARGIN.horizontal}; }`;
+  // Prepend the embedded fonts and the page rule to the template's single <style> (kept out of
+  // the .hbs itself).
+  return html.replace('<style>', `<style>\n${fontFaces}\n${pageRule}\n`);
 }
 
 /**

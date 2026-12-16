@@ -27,7 +27,7 @@ export default function Page() {
     <ContactProvider>
       <JsonLd />
       <TopNav name={data.basics.name} />
-      <main id="main" style={{ paddingTop: 'var(--nav-h)' }}>
+      <main id="main" className="pt-(--nav-h)">
         <Hero basics={data.basics} lead={lead} />
         {/* On large screens this sheet slides up over the pinned hero (.over-hero). */}
         <div className="over-hero">

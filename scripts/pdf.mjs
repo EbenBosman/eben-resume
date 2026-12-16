@@ -6,7 +6,7 @@ import path from 'node:path';
 
 import puppeteer from 'puppeteer';
 
-import { renderResumeHtml } from '../src/lib/resume-html.ts';
+import { PDF_MARGIN, renderResumeHtml } from '../src/lib/resume-html.ts';
 import { inputsHash, META_PATH, PDF_PATH } from './pdf-inputs.mjs';
 
 // Upper bound for each Chrome step, so a hung browser fails the script instead of hanging it.
@@ -21,11 +21,12 @@ try {
   await page.setContent(html, { waitUntil: 'load', timeout: STEP_TIMEOUT_MS });
   // The embedded @font-face data URLs decode asynchronously; print only once they are ready.
   await page.evaluate(() => document.fonts.ready);
-  // Printer-safe margins on every page. Keep in sync with the template's @page rule.
+  // Printer-safe margins on every page (the same PDF_MARGIN as the template's @page rule).
+  const { vertical, horizontal } = PDF_MARGIN;
   const pdf = await page.pdf({
     format: 'letter',
     printBackground: true,
-    margin: { top: '0.5in', bottom: '0.5in', left: '0.55in', right: '0.55in' },
+    margin: { top: vertical, bottom: vertical, left: horizontal, right: horizontal },
     timeout: STEP_TIMEOUT_MS,
   });
 

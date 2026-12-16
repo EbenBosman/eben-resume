@@ -188,10 +188,9 @@ export const ContactProvider: React.FC<{ children: React.ReactNode }> = ({ child
                 announced through the field's error text). */}
             <div aria-hidden="true" className="t-mono mt-1 flex justify-end text-xs">
               <span
-                style={{
-                  color:
-                    messageLength >= MIN_MESSAGE_LENGTH ? 'var(--accent-text)' : 'var(--fg-subtle)',
-                }}
+                className={
+                  messageLength >= MIN_MESSAGE_LENGTH ? 'text-accent-text' : 'text-fg-subtle'
+                }
               >
                 {messageLength < MIN_MESSAGE_LENGTH
                   ? `${messageLength} / ${MIN_MESSAGE_LENGTH} min`

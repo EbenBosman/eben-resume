@@ -82,6 +82,9 @@
   --color-accent-text: var(--accent-text);
   --color-accent-fill: var(--accent-fill);
 
+  /* max-w-content: the page's content column. */
+  --container-content: var(--content-max);
+
   --font-sans: var(--font-ubuntu), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-accent: var(--font-electrolize), var(--font-ubuntu), sans-serif;
   --font-mono: var(--font-ubuntu-mono), ui-monospace, monospace;

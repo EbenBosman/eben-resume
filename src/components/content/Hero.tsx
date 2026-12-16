@@ -1,27 +1,23 @@
 import React from 'react';
 
 import profilePicture from '../../images/eben-profile.webp';
+import { cssVars } from '../../lib/css';
+import { socialLinks } from '../../lib/site';
 import { Basics } from '../../types/resume';
 import { ContactButton } from '../contact/ContactButton';
+import { ExternalLink } from '../ExternalLink';
 import { BackgroundFx } from '../hud/BackgroundFx';
-import { HudButton } from '../hud/HudButton';
+import { CornerTicks } from '../hud/CornerTicks';
 import { Decode, DecodeParagraph } from '../hud/Motion';
 import { ScrollGlitchImage } from '../hud/ScrollGlitchImage';
+import { ResumeButton } from '../ResumeButton';
 
 interface HeroProps {
   basics: Basics;
   lead: string;
 }
 
-// Corner ticks, each scaling in from its own corner.
-const TICKS = [
-  'top-0 left-0 border-t border-l origin-top-left',
-  'top-0 right-0 border-t border-r origin-top-right',
-  'bottom-0 left-0 border-b border-l origin-bottom-left',
-  'bottom-0 right-0 border-b border-r origin-bottom-right',
-];
-
-const step = (n: number) => ({ '--d': n }) as React.CSSProperties;
+const step = (n: number) => cssVars({ '--d': n });
 
 /**
  * The photo in HUD corner ticks (tablet and up). On load the ticks snap in first (.photo-tick),
@@ -31,14 +27,7 @@ const step = (n: number) => ({ '--d': n }) as React.CSSProperties;
  */
 const PhotoFrame: React.FC<{ name: string; className?: string }> = ({ name, className = '' }) => (
   <div className={`relative p-3 ${className}`}>
-    {TICKS.map((pos) => (
-      <span
-        key={pos}
-        aria-hidden="true"
-        className={`photo-tick absolute h-6 w-6 ${pos}`}
-        style={{ borderColor: 'var(--accent)' }}
-      />
-    ))}
+    <CornerTicks className="photo-tick h-6 w-6 border-accent" />
     <div className="overflow-hidden">
       <div className="glitch-in" style={step(3)}>
         <ScrollGlitchImage
@@ -69,10 +58,7 @@ const Hero: React.FC<HeroProps> = ({ basics, lead }) => (
   >
     <BackgroundFx level="hud" />
 
-    <div
-      className="hero-dim relative mx-auto grid items-center gap-12 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"
-      style={{ maxWidth: 'var(--content-max)', zIndex: 1 }}
-    >
+    <div className="hero-dim relative z-1 mx-auto grid max-w-content items-center gap-12 md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
       {/* Load-in: each line wipes in where it stands (--d = step), see .hero-in in globals.css. */}
       <div className="hero-in">
         <div className="t-eyebrow" style={step(0)}>
@@ -90,10 +76,7 @@ const Hero: React.FC<HeroProps> = ({ basics, lead }) => (
         <DecodeParagraph text={lead} className="lead-fx t-body-lg mt-6 max-w-[620px]" />
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={step(3)}>
-          <HudButton href="/api/pdf-resume" target="_blank" rel="noopener noreferrer">
-            <span>$ download resume</span>
-            <span aria-hidden="true">&darr;</span>
-          </HudButton>
+          <ResumeButton />
           <ContactButton />
         </div>
 
@@ -101,15 +84,11 @@ const Hero: React.FC<HeroProps> = ({ basics, lead }) => (
           className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 sm:justify-start"
           style={step(4)}
         >
-          {[
-            ['github', basics.social.github],
-            ['linkedin', basics.social.linkedIn],
-            ['stack overflow', basics.social.stackOverflow],
-          ].map(([label, href]) => (
+          {socialLinks(basics.social).map(({ label, href }) => (
             <li key={label}>
-              <a className="hud-link" href={href} target="_blank" rel="noreferrer">
+              <ExternalLink className="hud-link" href={href}>
                 &raquo; {label}
-              </a>
+              </ExternalLink>
             </li>
           ))}
         </ul>

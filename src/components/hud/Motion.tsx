@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef } from 'react';
 
+import { prefersReducedMotion } from '../../lib/motion';
+
 /** Reveals every [data-reveal] element once, as it enters the viewport. Mount once per page. */
 export const RevealObserver: React.FC = () => {
   useEffect(() => {
@@ -35,7 +37,7 @@ export const Decode: React.FC<{ text: string; duration?: number }> = ({ text, du
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el || prefersReducedMotion()) return;
     let frame = 0;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -108,7 +110,7 @@ export const DecodeParagraph: React.FC<{
     // Already visible means reduced motion, no motion-ready, or the CSS failsafe fired because
     // JS was slow: leave it as plain text rather than scramble text the reader can already see.
     const alreadyShown = () => getComputedStyle(para).opacity !== '0';
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || alreadyShown()) {
+    if (prefersReducedMotion() || alreadyShown()) {
       goLive();
       return;
     }
