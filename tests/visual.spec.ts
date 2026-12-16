@@ -125,4 +125,17 @@ test.describe('scroll states (motion, desktop)', () => {
       await expect(page).toHaveScreenshot(`card-deck-${offset}.png`, { maxDiffPixels: 2000 });
     });
   }
+  test('card deck finished, Skills arriving', async ({ page }) => {
+    await page.setViewportSize(VIEWPORTS.desktop);
+    await open(page);
+    await page.addStyleTag({ content: '.card-deck li { will-change: transform; }' });
+    const skillsTop = await page.evaluate(
+      () => document.getElementById('skills')!.getBoundingClientRect().top + window.scrollY,
+    );
+    const target = skillsTop - VIEWPORTS.desktop.height / 2;
+    for (let y = 0; y < target; y += 400) await scrollToY(page, y);
+    await scrollToY(page, target);
+    await page.waitForTimeout(SETTLE_MS);
+    await expect(page).toHaveScreenshot('card-deck-end.png', { maxDiffPixels: 2000 });
+  });
 });

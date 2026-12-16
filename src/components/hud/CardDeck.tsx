@@ -10,15 +10,15 @@ const TOP = 24; // first card's offset below the nav
 const PEEK = 14; // visible strip of each covered card
 const GAP = 24; // space between cards while they travel
 const TUCK = 160; // over the last 160px of a card's approach, the card under it tucks its overflow away
-const HOLD = 0.3; // fraction of the viewport the finished stack holds before it releases
 const BLEED = 2; // extra px clipped under the card on top, so anti-aliased edges never peek out
 
 /**
  * Scroll-driven card stack (replaces CSS sticky, which can't land the last card and pushes
  * taller cards up early when the list ends). One sticky frame; each card follows the page until
  * it reaches its slot (TOP + i·PEEK), then stays; a covered card is clipped to the card on top
- * so a taller card never shows below a shorter one. The release overlaps the next section via a
- * negative bottom margin, so no empty frame space scrolls past.
+ * so a taller card never shows below a shorter one. The stack releases the moment the last card
+ * lands, and a negative bottom margin removes the empty frame space below it, so the next section
+ * follows at the normal section spacing.
  */
 export const CardDeck: React.FC<{ children: React.ReactNode; className?: string }> = ({
   children,
@@ -83,13 +83,15 @@ export const CardDeck: React.FC<{ children: React.ReactNode; className?: string 
       });
       slots = cards.map((_, i) => TOP + i * PEEK);
       const land = bases[last] - slots[last];
-      const stackEnd = slots[last] + heights[last] + TOP;
+      // Where the finished stack ends: the section's own padding follows, the same 80px every
+      // section has, so Skills keeps the page rhythm (no hold, no extra offset below the stack).
+      const stackEnd = slots[last] + heights[last];
       // The server renders a plain list; switching to the deck changes the page height after the
       // browser has already scrolled to a #fragment or restored the scroll position. Measure the
       // change once and put the reader back where they were.
       const before = firstMeasure ? outer.getBoundingClientRect() : null;
       const marginBottom = -Math.max(0, frameH - stackEnd);
-      outer.style.height = `${frameH + land + frameH * HOLD}px`;
+      outer.style.height = `${frameH + land}px`;
       outer.style.marginBottom = `${marginBottom}px`;
       if (before) {
         firstMeasure = false;
