@@ -18,35 +18,53 @@ async function openForm(page: Page) {
 test.describe('contact form', () => {
   test.use({ reducedMotion: 'reduce' });
 
-  test('shows errors only after typing, and enables send once both fields are valid', async ({
+  test('feedback never resizes the form; the email error waits until the field is left', async ({
     page,
   }) => {
     const dialog = await openForm(page);
     const send = dialog.getByRole('button', { name: /send message/ });
     const email = dialog.getByLabel('email.address');
     const message = dialog.getByLabel('message');
-
+    const counter = dialog.locator('#message-text-count');
+    const emailError = dialog.getByText('Please provide a valid email address.');
+    const height = async () => (await dialog.boundingBox())!.height;
+    const startHeight = await height();
     await expect(send).toBeDisabled();
+
+    // Tabbing past the empty email field is not an error.
+    await email.focus();
+    await message.focus();
     await expect(dialog.getByText(/Please provide/)).toHaveCount(0);
 
+    // Not while typing; once the field is left.
     await email.fill('not-an-email');
-    await expect(dialog.getByText('Please provide a valid email address.')).toBeVisible();
+    await expect(emailError).toHaveCount(0);
+    await message.focus();
+    await expect(emailError).toBeVisible();
     await expect(email).toHaveAttribute('aria-invalid', 'true');
-    await email.fill('');
-    await expect(dialog.getByText('Please provide an email address.')).toBeVisible();
+    expect(await height()).toBe(startHeight);
+
+    // Cleared the moment it is fixed, while still typing.
     await email.fill('visitor@example.com');
+    await expect(emailError).toHaveCount(0);
     await expect(email).not.toHaveAttribute('aria-invalid', 'true');
 
+    // The message has one piece of feedback: the counter, red while too short.
     await message.fill('Too short');
-    await expect(
-      dialog.getByText(/minimum required message length is 50 characters/),
-    ).toBeVisible();
-    await expect(dialog.getByText('9 / 50 min')).toBeVisible();
+    await expect(counter).toContainText('9 / 50 min');
+    await expect(counter).toHaveClass(/text-red-600/);
+    await expect(message).toHaveAttribute('aria-invalid', 'true');
+    await expect(message).toHaveAccessibleDescription('9 of at least 50 characters');
+    await expect(dialog.getByText(/minimum required message length/)).toHaveCount(0);
     await expect(send).toBeDisabled();
+    expect(await height()).toBe(startHeight);
 
     await message.fill(VALID_MESSAGE);
-    await expect(dialog.getByText(`${VALID_MESSAGE.length} chars ✓`)).toBeVisible();
+    await expect(counter).toContainText(`${VALID_MESSAGE.length} chars ✓`);
+    await expect(counter).not.toHaveClass(/text-red-600/);
+    await expect(message).not.toHaveAttribute('aria-invalid', 'true');
     await expect(send).toBeEnabled();
+    expect(await height()).toBe(startHeight);
   });
 
   test('sends, shows the success banner and clears the form', async ({ page }) => {

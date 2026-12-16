@@ -8,6 +8,7 @@ import {
   messageError,
   MIN_MESSAGE_LENGTH,
 } from '../../lib/contact-rules';
+import { cx } from '../../lib/css';
 import { HudButton } from '../hud/HudButton';
 import Modal from '../Modal';
 
@@ -26,7 +27,8 @@ export const ContactProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [isOpen, setOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  // A field's error shows only once it has been typed in, never on a fresh form.
+  // "Reward early, punish late": the email error waits until the visitor leaves the field, the
+  // message counter turns red once they have typed; both clear the moment the value is fixed.
   const [touched, setTouched] = useState(NOT_TOUCHED);
   const [status, setStatus] = useState<Status>('idle');
   const [errorText, setErrorText] = useState('');
@@ -102,7 +104,7 @@ export const ContactProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   const emailShownError = touched.email ? emailProblem : null;
-  const messageShownError = touched.message ? messageProblem : null;
+  const messageTooShort = touched.message && messageLength < MIN_MESSAGE_LENGTH;
 
   return (
     <ContactContext.Provider value={{ openContact: () => setOpen(true) }}>
@@ -159,16 +161,40 @@ export const ContactProvider: React.FC<{ children: React.ReactNode }> = ({ child
               autoComplete="email"
               className="hud-input"
               value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setTouched((t) => ({ ...t, email: true }));
-              }}
+              onChange={(e) => setEmail(e.target.value)}
+              // Tabbing past the empty field is not an error; the disabled Send button says it.
+              onBlur={() => email && setTouched((t) => ({ ...t, email: true }))}
               aria-invalid={emailShownError ? true : undefined}
               aria-describedby={emailShownError ? 'email-error' : undefined}
               disabled={sending}
             />
           </Field>
-          <Field id="message-text" label="message" error={messageShownError}>
+          <Field
+            id="message-text"
+            label="message"
+            aside={
+              <span
+                id="message-text-count"
+                className={cx(
+                  't-mono text-xs',
+                  messageTooShort
+                    ? 'text-red-600 dark:text-red-400'
+                    : messageLength >= MIN_MESSAGE_LENGTH
+                      ? 'text-accent-text'
+                      : 'text-fg-subtle',
+                )}
+              >
+                <span aria-hidden="true">
+                  {messageLength < MIN_MESSAGE_LENGTH
+                    ? `${messageLength} / ${MIN_MESSAGE_LENGTH} min`
+                    : `${messageLength} chars ✓`}
+                </span>
+                <span className="sr-only">
+                  {messageLength} of at least {MIN_MESSAGE_LENGTH} characters
+                </span>
+              </span>
+            }
+          >
             <textarea
               id="message-text"
               name="message-text"
@@ -180,23 +206,11 @@ export const ContactProvider: React.FC<{ children: React.ReactNode }> = ({ child
                 setMessage(e.target.value);
                 setTouched((t) => ({ ...t, message: true }));
               }}
-              aria-invalid={messageShownError ? true : undefined}
-              aria-describedby={messageShownError ? 'message-text-error' : undefined}
+              aria-invalid={messageTooShort || undefined}
+              // The counter is the message field's only feedback, so it is always its description.
+              aria-describedby="message-text-count"
               disabled={sending}
             />
-            {/* The minimum length, made visible while typing (decorative; the rule itself is
-                announced through the field's error text). */}
-            <div aria-hidden="true" className="t-mono mt-1 flex justify-end text-xs">
-              <span
-                className={
-                  messageLength >= MIN_MESSAGE_LENGTH ? 'text-accent-text' : 'text-fg-subtle'
-                }
-              >
-                {messageLength < MIN_MESSAGE_LENGTH
-                  ? `${messageLength} / ${MIN_MESSAGE_LENGTH} min`
-                  : `${messageLength} chars ✓`}
-              </span>
-            </div>
           </Field>
         </form>
       </Modal>
@@ -231,13 +245,18 @@ const StatusBanner: React.FC<{
   </div>
 );
 
+/**
+ * A labeled field with a fixed one-line helper slot under it (error on the left, an optional
+ * counter on the right), so feedback appearing or clearing never changes the form's height.
+ */
 const Field: React.FC<{
   id: string;
   label: string;
-  error: string | null;
+  error?: string | null;
+  aside?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ id, label, error, children }) => (
-  <div className="mb-4">
+}> = ({ id, label, error, aside, children }) => (
+  <div className="mb-3">
     {/* Console-style label: a Cesium-blue prompt before the field name. */}
     <label htmlFor={id} className="t-mono mb-2 block text-sm text-fg-muted">
       <span aria-hidden="true" className="mr-1.5 text-accent-text">
@@ -246,10 +265,11 @@ const Field: React.FC<{
       {label}
     </label>
     {children}
-    {error && (
-      <p id={`${id}-error`} className="mt-1 text-sm text-red-600 dark:text-red-400">
+    <div className="mt-1 flex h-5 items-center justify-between gap-3 text-sm">
+      <p id={`${id}-error`} className="truncate text-red-600 dark:text-red-400">
         {error}
       </p>
-    )}
+      {aside}
+    </div>
   </div>
 );
